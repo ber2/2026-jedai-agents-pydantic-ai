@@ -6,6 +6,7 @@ import pymupdf
 from arxiv_author_affiliation.data_models.arxiv_paper import ArxivPaper
 from arxiv_author_affiliation.data_models.extracted_paper import ExtractedPaper
 
+
 class ArxivPDFDownloader:
     def __init__(self, cache_dir: Path | None = None):
         self.cache_dir = cache_dir or Path.cwd() / ".arxiv_cache"
@@ -16,11 +17,7 @@ class ArxivPDFDownloader:
         pdf_path = self._get_or_download_pdf(paper.arxiv_id)
         text, page_count = self._extract_text_from_pdf(pdf_path)
 
-        return ExtractedPaper(
-            arxiv_id=paper.arxiv_id,
-            text=text,
-            page_count=page_count
-        )
+        return ExtractedPaper(arxiv_id=paper.arxiv_id, text=text, page_count=page_count)
 
     def _get_or_download_pdf(self, arxiv_id: str) -> Path:
         pdf_path = self.cache_dir / f"{arxiv_id}.pdf"

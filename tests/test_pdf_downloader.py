@@ -8,20 +8,23 @@ from arxiv_author_affiliation.pdf_downloader import ArxivPDFDownloader
 TEST_ARXIV_ID = "1706.03762"
 TEST_PDF_PATH = Path(__file__).parent / "resources" / "1706.03762v7.pdf"
 
+
 def test_downloader_creates_cache_dir(tmp_path):
     cache_dir = tmp_path / "test_cache"
     downloader = ArxivPDFDownloader(cache_dir=cache_dir)
     assert cache_dir.exists()
     assert cache_dir.is_dir()
 
+
 def test_download_validates_arxiv_id(tmp_path):
     downloader = ArxivPDFDownloader(cache_dir=tmp_path)
     with pytest.raises(ValidationError):
         downloader.download_and_extract("invalid-id")
 
-@patch('httpx.get')
+
+@patch("httpx.get")
 def test_downloads_pdf_to_cache_dir(mock_get, tmp_path):
-    with open(TEST_PDF_PATH, 'rb') as f:
+    with open(TEST_PDF_PATH, "rb") as f:
         pdf_content = f.read()
 
     mock_response = Mock()
@@ -39,9 +42,10 @@ def test_downloads_pdf_to_cache_dir(mock_get, tmp_path):
     expected_pdf_path = tmp_path / f"{TEST_ARXIV_ID}.pdf"
     assert expected_pdf_path.exists()
 
-@patch('httpx.get')
+
+@patch("httpx.get")
 def test_extracts_text_from_pdf(mock_get, tmp_path):
-    with open(TEST_PDF_PATH, 'rb') as f:
+    with open(TEST_PDF_PATH, "rb") as f:
         pdf_content = f.read()
 
     mock_response = Mock()
@@ -61,9 +65,10 @@ def test_extracts_text_from_pdf(mock_get, tmp_path):
     assert "Attention" in result.text
     assert result.page_count > 0
 
-@patch('httpx.get')
+
+@patch("httpx.get")
 def test_uses_cached_pdf_if_exists(mock_get, tmp_path):
-    with open(TEST_PDF_PATH, 'rb') as f:
+    with open(TEST_PDF_PATH, "rb") as f:
         pdf_content = f.read()
 
     cached_pdf = tmp_path / f"{TEST_ARXIV_ID}.pdf"
@@ -76,9 +81,10 @@ def test_uses_cached_pdf_if_exists(mock_get, tmp_path):
     assert result.arxiv_id == TEST_ARXIV_ID
     assert len(result.text) > 0
 
-@patch('httpx.get')
+
+@patch("httpx.get")
 def test_follows_redirects(mock_get, tmp_path):
-    with open(TEST_PDF_PATH, 'rb') as f:
+    with open(TEST_PDF_PATH, "rb") as f:
         pdf_content = f.read()
 
     mock_response = Mock()
