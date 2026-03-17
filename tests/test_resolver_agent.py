@@ -1,4 +1,3 @@
-import pytest
 from unittest.mock import Mock, patch
 
 from arxiv_author_affiliation.resolver_agent import resolve_affiliations
